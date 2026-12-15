@@ -30,7 +30,7 @@ class AdminOrderCreatedNotification extends Notification
     {
         $orderRef = '#ORD-'.str_pad((string) $this->order->id, 5, '0', STR_PAD_LEFT);
 
-        return (new MailMessage)
+        return (new FriloMailMessage)
             ->subject("FRILO — Nouvelle commande {$orderRef}")
             ->line("Une nouvelle commande {$orderRef} vient d'être créée.")
             ->action('Voir la commande', rtrim((string) config('app.url'), '/')."/admin/orders/{$this->order->id}");

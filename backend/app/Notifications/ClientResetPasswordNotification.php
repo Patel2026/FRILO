@@ -20,12 +20,12 @@ class ClientResetPasswordNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $expire = config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
-        $frontendBaseUrl = rtrim((string) env('FRONTEND_APP_URL', 'http://localhost:3000'), '/');
+        $frontendBaseUrl = rtrim((string) config('app.frontend_url'), '/');
         $email = urlencode((string) $notifiable->getEmailForPasswordReset());
         $token = urlencode($this->token);
         $url = "{$frontendBaseUrl}/reset-password?token={$token}&email={$email}";
 
-        return (new MailMessage)
+        return (new FriloMailMessage)
             ->subject('FRILO — Réinitialisation de votre mot de passe')
             ->greeting("Bonjour {$notifiable->name},")
             ->line('Vous avez demandé la réinitialisation de votre mot de passe FRILO.')

@@ -28,10 +28,10 @@ class AdminContactRequestCreatedNotification extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        return (new MailMessage)
+        return (new FriloMailMessage)
             ->subject('FRILO — Nouvelle demande de contact')
             ->line('Une nouvelle demande de contact vient d’être soumise.')
-            ->line('Sujet: '.(string) $this->contactRequest->subject)
+            ->line('Sujet : '.(string) $this->contactRequest->subject)
             ->action('Ouvrir le support', rtrim((string) config('app.url'), '/').'/admin/contact-requests');
     }
 

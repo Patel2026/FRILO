@@ -38,7 +38,7 @@ class AdminManualNotification extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        $mail = (new MailMessage)
+        $mail = (new FriloMailMessage)
             ->subject('FRILO — '.$this->title())
             ->greeting('Bonjour '.$notifiable->name.',')
             ->line($this->message());

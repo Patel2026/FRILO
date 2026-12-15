@@ -33,11 +33,11 @@ class AdminPaymentStatusUpdatedNotification extends Notification
     {
         $orderRef = '#ORD-'.str_pad((string) $this->order->id, 5, '0', STR_PAD_LEFT);
 
-        return (new MailMessage)
+        return (new FriloMailMessage)
             ->subject("FRILO — Paiement mis à jour {$orderRef}")
             ->line("Le paiement de la commande {$orderRef} a changé de statut.")
-            ->line("Statut précédent: {$this->from->label()}")
-            ->line("Nouveau statut: {$this->to->label()}")
+            ->line("Statut précédent : {$this->from->label()}")
+            ->line("Nouveau statut : {$this->to->label()}")
             ->action('Voir la commande', rtrim((string) config('app.url'), '/')."/admin/orders/{$this->order->id}");
     }
 

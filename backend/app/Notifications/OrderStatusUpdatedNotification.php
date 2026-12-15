@@ -25,10 +25,10 @@ class OrderStatusUpdatedNotification extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        $frontendBaseUrl = rtrim((string) env('FRONTEND_APP_URL', 'http://localhost:3000'), '/');
+        $frontendBaseUrl = rtrim((string) config('app.frontend_url'), '/');
         $orderRef = '#ORD-'.str_pad((string) $this->order->id, 5, '0', STR_PAD_LEFT);
 
-        return (new MailMessage)
+        return (new FriloMailMessage)
             ->subject("FRILO — Mise à jour de votre commande {$orderRef}")
             ->greeting("Bonjour {$notifiable->name},")
             ->line("Votre commande {$orderRef} a été mise à jour.")
