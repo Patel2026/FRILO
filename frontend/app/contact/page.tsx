@@ -195,11 +195,11 @@ export default function ContactPage() {
               Pour une commande existante, choisissez “Suivre une commande” dans le formulaire.
             </p>
             <a
-              href="mailto:contact@frilo.com"
+              href="mailto:appfrilo@gmail.com"
               className="mt-5 inline-flex items-center gap-3 text-sm font-black text-black transition-colors hover:text-[#e60000]"
             >
               <Mail className="h-4 w-4" />
-              contact@frilo.com
+              appfrilo@gmail.com
             </a>
           </div>
         </div>
@@ -399,11 +399,11 @@ export default function ContactPage() {
               <div className="border-t border-slate-200 pt-5">
                 <p className="text-sm font-black text-black">Canal direct</p>
                 <a
-                  href="mailto:contact@frilo.com"
+                  href="mailto:appfrilo@gmail.com"
                   className="mt-4 inline-flex items-center gap-3 text-sm font-black text-black transition-colors hover:text-[#e60000]"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  contact@frilo.com
+                  appfrilo@gmail.com
                 </a>
               </div>
             </div>

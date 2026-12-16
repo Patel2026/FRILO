@@ -28,7 +28,7 @@ export default async function MentionsLegalesPage() {
         'Siège opérationnel: Cotonou, République du Bénin.',
         'RCCM, IFU et forme juridique: à compléter avant publication définitive.',
         'Adresse complète: à compléter dans les documents contractuels et factures.',
-        'Contact: contact@frilo.com.',
+        'Contact: appfrilo@gmail.com.',
       ],
     },
     {
@@ -58,7 +58,7 @@ export default async function MentionsLegalesPage() {
       title: 'Droits des utilisateurs',
       content: [
         'Conformément au Code du numérique béninois, l’utilisateur peut demander l’accès, la rectification, l’opposition, l’interrogation ou l’effacement des données personnelles le concernant.',
-        'La demande peut être adressée à FRILO par le formulaire de contact ou par e-mail à contact@frilo.com.',
+        'La demande peut être adressée à FRILO par le formulaire de contact ou par e-mail à appfrilo@gmail.com.',
         'L’utilisateur peut également introduire une réclamation auprès de l’Autorité de Protection des Données Personnelles lorsque le traitement de ses données lui paraît contraire à la loi applicable.',
       ],
     },
