@@ -1,6 +1,7 @@
 "use client"
 
 import Link from 'next/link';
+import { OPEN_COOKIE_PREFERENCES } from '@/lib/cookiePreferences';
 import { useAuthState } from '@/hooks/useAuthState';
 import { BrandLogo } from './BrandLogo';
 
@@ -56,8 +57,8 @@ export function Footer() {
   const legalLinks = [
     { name: 'Mentions légales', href: '/mentions-legales' },
     { name: 'CGU / CGV', href: '/cgu' },
-    { name: 'Confidentialité', href: '/mentions-legales' },
-    { name: 'Cookies', href: '/mentions-legales' },
+    { name: 'Confidentialité', href: '/confidentialite' },
+    { name: 'Cookies', href: '/cookies' },
   ];
 
   return (
@@ -104,6 +105,9 @@ export function Footer() {
                 {link.name}
               </Link>
             ))}
+            <button type="button" className="transition-colors hover:text-white" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_PREFERENCES))}>
+              Préférences de cookies
+            </button>
           </div>
 
           <div className="flex flex-col gap-3 text-sm text-white/55 sm:flex-row sm:items-center sm:gap-8">

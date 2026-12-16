@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { launchOfferLabel } from '@/lib/launchOffer';
+import { legalIdentity } from '@/lib/legalIdentity';
 import { formatPublicPrice } from '@/lib/publicPricing';
 import { getPublicPricingServer } from '@/lib/publicPricing.server';
 
@@ -21,41 +22,39 @@ export default async function MentionsLegalesPage() {
     {
       title: 'Éditeur du site',
       content: [
-        'Site édité par FRILO, service de création de sites vitrines à destination des entrepreneurs et petites entreprises.',
-        'Siège opérationnel: Cotonou, République du Bénin.',
-        'RCCM, IFU et forme juridique: à compléter avant publication définitive.',
-        'Adresse complète: à compléter dans les documents contractuels et factures.',
-        'Contact: appfrilo@gmail.com.',
+        `La plateforme frilo.pro est éditée et exploitée par ${legalIdentity.name} (${legalIdentity.legalForm.toLowerCase()}).`,
+        `RCCM : ${legalIdentity.rccm}.`,
+        `IFU : ${legalIdentity.ifu}.`,
+        `Adresse professionnelle : ${legalIdentity.address}.`,
+        `Contact : ${legalIdentity.email}.`,
       ],
     },
     {
       title: 'Directeur de publication',
       content: [
-        'Le directeur de publication est le représentant légal de FRILO.',
-        'Son identité complète doit être confirmée dans la version définitive des mentions légales.',
+        legalIdentity.publicationDirector,
       ],
     },
     {
       title: 'Hébergement',
       content: [
-        'La plateforme est hébergée sur une infrastructure cloud sécurisée exploitée pour le compte de FRILO.',
-        'Le nom de l’hébergeur, son adresse, son pays d’établissement et son contact technique doivent être complétés avant publication.',
+        `La plateforme est hébergée sur un serveur fourni par ${legalIdentity.hostingProvider}.`,
+        `Adresse de l’hébergeur : ${legalIdentity.hostingProviderAddress}.`,
         'FRILO maintient des mesures raisonnables pour assurer la disponibilité, la sécurité et la maintenance du service.',
       ],
     },
     {
-      title: 'Données personnelles et APDP',
+      title: 'Données personnelles',
       content: [
         'Les traitements de données personnelles sont soumis à la loi n° 2017-20 du 20 avril 2018 portant Code du numérique en République du Bénin, notamment les dispositions relatives à la protection des données personnelles et de la vie privée.',
         'Les données collectées via FRILO servent à répondre aux demandes de contact, créer un compte client, traiter les commandes, gérer le paiement, suivre la livraison et assurer le support.',
-        'Statut APDP: le numéro de récépissé ou la preuve de formalité auprès de l’Autorité de Protection des Données Personnelles doit être complété dès la mise en conformité finalisée.',
       ],
     },
     {
       title: 'Droits des utilisateurs',
       content: [
         'Conformément au Code du numérique béninois, l’utilisateur peut demander l’accès, la rectification, l’opposition, l’interrogation ou l’effacement des données personnelles le concernant.',
-        'La demande peut être adressée à FRILO par le formulaire de contact ou par e-mail à appfrilo@gmail.com.',
+        `La demande peut être adressée à ${legalIdentity.name} par le formulaire de contact ou par e-mail à ${legalIdentity.email}.`,
         'L’utilisateur peut également introduire une réclamation auprès de l’Autorité de Protection des Données Personnelles lorsque le traitement de ses données lui paraît contraire à la loi applicable.',
       ],
     },
@@ -63,7 +62,7 @@ export default async function MentionsLegalesPage() {
       title: 'Cookies et mesure d’audience',
       content: [
         'FRILO peut utiliser des cookies ou traceurs nécessaires au fonctionnement du site, à la sécurité, à la mesure d’audience ou à l’amélioration de l’expérience utilisateur.',
-        'Les modalités de consentement, de refus ou de retrait doivent être précisées dans la politique de confidentialité lorsque des cookies non essentiels sont activés.',
+        'La politique de cookies décrit les stockages utilisés et explique comment modifier vos choix depuis le pied de page.',
       ],
     },
     {
@@ -139,13 +138,14 @@ export default async function MentionsLegalesPage() {
                 <p><span className="font-black text-slate-950">Mise à jour :</span> 26 mai 2026</p>
                 <p><span className="font-black text-slate-950">Droit :</span> République du Bénin</p>
                 <p><span className="font-black text-slate-950">Offre publique :</span> {launchOfferLabel}</p>
-                <p><span className="font-black text-slate-950">APDP :</span> récépissé à compléter</p>
               </div>
             </div>
 
             <div className="rounded-[1.25rem] border border-slate-100 bg-white p-5">
               <p className="mb-4 text-xs font-black uppercase tracking-[0.18em] text-slate-400">Liens utiles</p>
               <div className="space-y-3 text-sm">
+                <Link href="/confidentialite" className="block font-semibold underline">Politique de confidentialité</Link>
+                <Link href="/cookies" className="block font-semibold underline">Politique de cookies</Link>
                 <Link href="/cgu" className="flex items-center justify-between rounded-2xl border border-slate-100 px-4 py-3 font-black text-slate-700 transition-colors hover:border-slate-950 hover:text-slate-950">
                   CGU / CGV
                   <ArrowUpRight className="h-4 w-4" />

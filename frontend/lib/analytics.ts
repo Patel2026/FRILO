@@ -1,3 +1,5 @@
+import { FUNNEL_RETENTION_DAYS, FUNNEL_STORAGE_KEY, isWithinRetention, readCookieConsent } from './cookiePreferences';
+
 export type FunnelEventName = 'view_template' | 'open_preview' | 'start_order' | 'submit_order' | 'start_payment';
 
 export interface FunnelEventRecord {
@@ -7,7 +9,6 @@ export interface FunnelEventRecord {
   payload: Record<string, unknown>;
 }
 
-const FUNNEL_STORAGE_KEY = 'frilo.analytics.funnel.v1';
 const MAX_STORED_EVENTS = 200;
 
 function readStoredEvents(): FunnelEventRecord[] {
@@ -26,17 +27,21 @@ function readStoredEvents(): FunnelEventRecord[] {
       return [];
     }
 
-    return parsed.filter((item): item is FunnelEventRecord => {
+    const retained = parsed.filter((item): item is FunnelEventRecord => {
       return Boolean(
         item &&
         typeof item === 'object' &&
         typeof item.name === 'string' &&
-        typeof item.timestamp === 'string' &&
+        isWithinRetention(item.timestamp, FUNNEL_RETENTION_DAYS) &&
         typeof item.path === 'string' &&
         item.payload &&
         typeof item.payload === 'object'
       );
     });
+    if (retained.length !== parsed.length) {
+      writeStoredEvents(retained);
+    }
+    return retained;
   } catch {
     return [];
   }
@@ -48,11 +53,15 @@ function writeStoredEvents(events: FunnelEventRecord[]): void {
   }
 
   const limitedEvents = events.slice(-MAX_STORED_EVENTS);
-  localStorage.setItem(FUNNEL_STORAGE_KEY, JSON.stringify(limitedEvents));
+  try {
+    localStorage.setItem(FUNNEL_STORAGE_KEY, JSON.stringify(limitedEvents));
+  } catch {
+    // Optional analytics must not interrupt navigation or checkout.
+  }
 }
 
 export function trackFunnelEvent(name: FunnelEventName, payload: Record<string, unknown> = {}): void {
-  if (typeof window === 'undefined') {
+  if (typeof window === 'undefined' || !readCookieConsent()?.analytics) {
     return;
   }
 
@@ -87,5 +96,5 @@ export function trackFunnelEvent(name: FunnelEventName, payload: Record<string, 
 }
 
 export function getStoredFunnelEvents(): FunnelEventRecord[] {
-  return readStoredEvents();
+  return typeof window !== 'undefined' && readCookieConsent()?.analytics ? readStoredEvents() : [];
 }

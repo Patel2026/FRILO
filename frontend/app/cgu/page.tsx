@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { deliveryPromise, launchOfferLabel } from '@/lib/launchOffer';
+import { legalIdentity } from '@/lib/legalIdentity';
 import { formatPublicPrice } from '@/lib/publicPricing';
 import { getPublicPricingServer } from '@/lib/publicPricing.server';
 
@@ -19,6 +20,14 @@ export default async function CguPage() {
   const premiumPriceLabel = formatPublicPrice(pricing.premium.price, pricing.currency_label);
 
   const sections = [
+    {
+      title: 'Exploitant et prestataire',
+      content: [
+        `FRILO est un service de ${legalIdentity.name} (${legalIdentity.legalForm.toLowerCase()}), établie à l’adresse suivante : ${legalIdentity.address}.`,
+        `RCCM : ${legalIdentity.rccm}. IFU : ${legalIdentity.ifu}.`,
+        `Pour contacter le prestataire : ${legalIdentity.email}.`,
+      ],
+    },
     {
       title: 'Objet des conditions',
       content: [
@@ -112,7 +121,7 @@ export default async function CguPage() {
       content: [
         'Les traitements de données personnelles liés à l’utilisation de FRILO sont soumis à la loi n° 2017-20 du 20 avril 2018 portant Code du numérique en République du Bénin.',
         'Les informations collectées servent notamment à gérer les comptes, commandes, paiements, livraisons, demandes de contact et support.',
-        'Les droits des utilisateurs et les informations relatives à l’APDP sont détaillés dans les mentions légales et la politique de confidentialité lorsqu’elle est publiée.',
+        'Les modalités d’exercice des droits relatifs aux données personnelles sont décrites dans la politique de confidentialité.',
       ],
     },
     {
@@ -173,6 +182,7 @@ export default async function CguPage() {
             <div className="rounded-[1.25rem] border border-slate-100 bg-white p-5">
               <p className="mb-4 text-xs font-black uppercase tracking-[0.18em] text-slate-400">Liens utiles</p>
               <div className="space-y-3 text-sm">
+                <Link href="/confidentialite" className="block font-semibold underline">Politique de confidentialité</Link>
                 <Link href="/mentions-legales" className="flex items-center justify-between rounded-2xl border border-slate-100 px-4 py-3 font-black text-slate-700 transition-colors hover:border-slate-950 hover:text-slate-950">
                   Mentions légales
                   <ArrowUpRight className="h-4 w-4" />

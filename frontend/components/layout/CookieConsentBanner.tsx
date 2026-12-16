@@ -1,35 +1,9 @@
 "use client"
 
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-
-type CookiePreferences = {
-  necessary: true;
-  analytics: boolean;
-  personalization: boolean;
-};
-
-type CookieConsent = {
-  version: 1;
-  choice: 'accepted' | 'refused' | 'custom';
-  preferences: CookiePreferences;
-  updatedAt: string;
-};
-
-const COOKIE_CONSENT_STORAGE_KEY = 'frilo.cookie-consent.v1';
-
-const DEFAULT_PREFERENCES: CookiePreferences = {
-  necessary: true,
-  analytics: false,
-  personalization: false,
-};
-
-const ACCEPTED_PREFERENCES: CookiePreferences = {
-  necessary: true,
-  analytics: true,
-  personalization: true,
-};
+import { isCookieConsentStorageEvent, OPEN_COOKIE_PREFERENCES, readCookieConsent, saveCookieConsent } from '@/lib/cookiePreferences';
 
 const PREFERENCE_ITEMS = [
   {
@@ -41,72 +15,18 @@ const PREFERENCE_ITEMS = [
   {
     key: 'analytics',
     title: 'Mesure d’audience',
-    description: 'Aide FRILO à comprendre les pages consultées pour améliorer le service.',
-    locked: false,
-  },
-  {
-    key: 'personalization',
-    title: 'Personnalisation',
-    description: 'Permet de conserver certains choix de navigation ou de présentation.',
+    description: 'Conserve les étapes de navigation dans ce navigateur.',
     locked: false,
   },
 ] as const;
 
-function getBrowserStorage(): Storage | null {
-  if (typeof window === 'undefined') {
-    return null;
-  }
-
-  try {
-    return window.localStorage ?? null;
-  } catch {
-    return null;
-  }
-}
-
-function saveConsent(choice: CookieConsent['choice'], preferences: CookiePreferences) {
-  const storage = getBrowserStorage();
-  if (!storage) {
-    return;
-  }
-
-  const payload: CookieConsent = {
-    version: 1,
-    choice,
-    preferences,
-    updatedAt: new Date().toISOString(),
-  };
-
-  try {
-    storage.setItem(COOKIE_CONSENT_STORAGE_KEY, JSON.stringify(payload));
-  } catch {
-    // A blocked/full storage must not prevent dismissing the banner.
-    // Without persistence, the choice will be requested on the next page load.
-  }
-}
-
 function hasExistingConsent() {
-  try {
-    const storage = getBrowserStorage();
-    if (!storage) {
-      return false;
-    }
-
-    const raw = storage.getItem(COOKIE_CONSENT_STORAGE_KEY);
-    if (!raw) {
-      return false;
-    }
-
-    const parsed = JSON.parse(raw) as Partial<CookieConsent>;
-    return parsed.version === 1 && Boolean(parsed.choice);
-  } catch {
-    return false;
-  }
+  return readCookieConsent() !== null;
 }
 
 function subscribeToConsent(onChange: () => void) {
   const onStorage = (event: StorageEvent) => {
-    if (event.key === COOKIE_CONSENT_STORAGE_KEY || event.key === null) {
+    if (isCookieConsentStorageEvent(event.key)) {
       onChange();
     }
   };
@@ -121,38 +41,34 @@ function getServerConsent() {
 export function CookieConsentBanner() {
   // Match the server snapshot during hydration, then read browser storage.
   const existingConsent = useSyncExternalStore(subscribeToConsent, hasExistingConsent, getServerConsent);
-  const [visible, setVisible] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
+  const [reopened, setReopened] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [preferences, setPreferences] = useState<CookiePreferences>(DEFAULT_PREFERENCES);
+  const [analytics, setAnalytics] = useState(false);
 
-  if (!visible || existingConsent) {
+  useEffect(() => {
+    const openPreferences = () => {
+      setAnalytics(readCookieConsent()?.analytics ?? false);
+      setReopened(true);
+      setSettingsOpen(true);
+    };
+    window.addEventListener(OPEN_COOKIE_PREFERENCES, openPreferences);
+    return () => window.removeEventListener(OPEN_COOKIE_PREFERENCES, openPreferences);
+  }, []);
+
+  if (!reopened && (dismissed || existingConsent)) {
     return null;
   }
 
-  const acceptAll = () => {
-    saveConsent('accepted', ACCEPTED_PREFERENCES);
-    setVisible(false);
-  };
-
-  const refuseAll = () => {
-    saveConsent('refused', DEFAULT_PREFERENCES);
-    setVisible(false);
-  };
-
-  const saveCustom = () => {
-    saveConsent('custom', preferences);
-    setVisible(false);
-  };
-
-  const updatePreference = (key: keyof CookiePreferences) => {
-    if (key === 'necessary') {
-      return;
+  const save = (choice: 'accepted' | 'refused' | 'custom', allowAnalytics: boolean) => {
+    try {
+      saveCookieConsent(choice, allowAnalytics);
+    } catch {
+      // When browser storage is unavailable, let the visitor dismiss the banner.
     }
-
-    setPreferences((current) => ({
-      ...current,
-      [key]: !current[key],
-    }));
+    setDismissed(true);
+    setReopened(false);
+    setSettingsOpen(false);
   };
 
   return (
@@ -175,27 +91,22 @@ export function CookieConsentBanner() {
           )}
         >
           <p className="text-pretty text-[13px] leading-5 text-slate-900 md:text-sm md:leading-6">
-            FRILO utilise des cookies nécessaires et, avec votre accord, des cookies de mesure et de personnalisation. Vous pouvez accepter, refuser ou gérer vos choix. Voir nos{' '}
-            <Link href="/mentions-legales" className="font-semibold underline underline-offset-4">
-              mentions légales
-            </Link>{' '}
-            et nos{' '}
-            <Link href="/cgu" className="font-semibold underline underline-offset-4">
-              CGU / CGV
-            </Link>
-            .
+            FRILO utilise des cookies et des stockages nécessaires à ses fonctionnalités. Vous pouvez aussi autoriser la mesure facultative de votre parcours. Consultez notre{' '}
+            <Link href="/cookies" className="font-semibold underline underline-offset-4">politique de cookies</Link>{' '}
+            et notre{' '}
+            <Link href="/confidentialite" className="font-semibold underline underline-offset-4">politique de confidentialité</Link>.
           </p>
 
           {settingsOpen && (
-            <div className="mt-3 grid border border-slate-200 bg-slate-50 md:grid-cols-3">
+            <div className="mt-3 grid border border-slate-200 bg-slate-50 md:grid-cols-2">
               {PREFERENCE_ITEMS.map((item) => {
-                const active = preferences[item.key];
+                const active = item.locked || analytics;
 
                 return (
                   <button
                     key={item.key}
                     type="button"
-                    onClick={() => updatePreference(item.key)}
+                    onClick={() => setAnalytics((current) => !current)}
                     disabled={item.locked}
                     aria-pressed={active}
                     className={cn(
@@ -232,14 +143,14 @@ export function CookieConsentBanner() {
         <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-slate-200 bg-white pt-2 sm:grid-cols-[auto_auto_auto] sm:items-center md:gap-2 lg:justify-end lg:border-t-0 lg:pt-0">
           <button
             type="button"
-            onClick={acceptAll}
+            onClick={() => save('accepted', true)}
             className="inline-flex min-h-11 items-center justify-center bg-[#333333] px-4 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-black focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 md:px-6"
           >
             Accepter
           </button>
           <button
             type="button"
-            onClick={refuseAll}
+            onClick={() => save('refused', false)}
             className="inline-flex min-h-11 items-center justify-center bg-[#333333] px-4 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-black focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 md:px-6"
           >
             Tout refuser
@@ -247,7 +158,7 @@ export function CookieConsentBanner() {
           {settingsOpen ? (
             <button
               type="button"
-              onClick={saveCustom}
+              onClick={() => save('custom', analytics)}
               className="col-span-2 inline-flex min-h-11 items-center justify-center border border-black px-4 text-xs font-semibold uppercase tracking-[0.08em] text-black transition-colors hover:bg-black hover:text-white focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 sm:col-span-1 md:px-6"
             >
               Enregistrer

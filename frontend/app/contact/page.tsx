@@ -353,9 +353,9 @@ export default function ContactPage() {
                         className="mt-1 h-4 w-4 rounded border-slate-300 text-black focus:ring-black"
                       />
                       <span className="text-sm leading-relaxed text-black/62">
-                        J’accepte que mes informations soient utilisées pour traiter ma demande, conformément aux{' '}
-                        <Link href="/mentions-legales" className="font-black text-black underline underline-offset-2">
-                          mentions légales
+                        J’accepte que mes informations soient utilisées pour traiter ma demande, conformément à la{' '}
+                        <Link href="/confidentialite" className="font-black text-black underline underline-offset-2">
+                          politique de confidentialité
                         </Link>{' '}
                         et aux{' '}
                         <Link href="/cgu" className="font-black text-black underline underline-offset-2">
