@@ -31,7 +31,7 @@ const FALLBACK_FAQS: FaqItem[] = [
   {
     id: -1,
     question: 'Combien de temps faut-il pour recevoir mon site ?',
-    answer: "FRILO prépare une première version en 48h ouvrées après réception des informations nécessaires. Si tout n'est pas prêt, vous pouvez commencer avec l'essentiel puis compléter avec notre équipe.",
+    answer: 'FRILO livre votre site sous 48 h ouvrées après confirmation du paiement et réception de toutes les informations nécessaires.',
     sort_order: 10,
   },
   {

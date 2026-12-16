@@ -12,6 +12,7 @@ import { FreeContentBlock } from '@/components/content/FreeContentBlock';
 import { HOME_PUBLIC_CONTENT_FALLBACK } from '@/content/home.fallback';
 import { usePublicContent } from '@/hooks/usePublicContent';
 import { usePublicPricing } from '@/hooks/usePublicPricing';
+import { launchOffer } from '@/lib/launchOffer';
 import {
   HomeBenefitsContent,
   HomeFaqIntroContent,
@@ -72,12 +73,6 @@ const FALLBACK_SECTOR_FEATURES: SectorFeature[] = [
     description: 'Offres, méthode, témoignages et appels découverte mis en avant simplement.',
     href: '/secteurs',
   },
-];
-
-const TESTIMONIAL_PLACEHOLDERS = [
-  { label: 'Avis client', status: 'En préparation' },
-  { label: 'Retour vérifié', status: 'Bientôt publié' },
-  { label: 'Preuve sociale', status: 'Après validation' },
 ];
 
 function getTemplatePrice(template: Template): number {
@@ -395,10 +390,11 @@ export default function Home() {
   const processSection = getPublicSection<HomeProcessContent>(publicContent, 'home.process');
   const pricingSection = getPublicSection<HomePricingContent>(publicContent, 'home.pricing');
   const testimonialsSection = getPublicSection<HomeTestimonialsIntroContent>(publicContent, 'home.testimonials-intro');
+  const featuredTestimonial = testimonials[0];
   const sectorsSection = getPublicSection<HomeSectorsIntroContent>(publicContent, 'home.sectors-intro');
   const faqSection = getPublicSection<HomeFaqIntroContent>(publicContent, 'home.faq-intro');
   const pricingContent = pricingSection?.content;
-  const priceLabel = `${pricing.standard.price.toLocaleString('fr-FR')} ${pricing.currency_label}`;
+  const priceLabel = `${launchOffer.price.toLocaleString('fr-FR')} ${pricing.currency_label}`;
   const cmsIncludedItems = pricingContent?.included_items?.length ? pricingContent.included_items : includedItems;
   const sectorRail = sectors.length > 0
     ? sectors.slice(0, 9).map((sector) => sector.name)
@@ -676,7 +672,7 @@ export default function Home() {
       )}
       {renderBlocksFor(sectorsSection?.key)}
 
-      {testimonialsSection && (
+      {testimonialsSection && featuredTestimonial && (
         <section className="bg-black px-5 py-12 text-white md:px-8 md:py-16">
           <div className="mx-auto grid max-w-[1360px] gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
             <div>
@@ -688,37 +684,20 @@ export default function Home() {
                 Un site inspire confiance quand les services, les preuves et les contacts sont clairs dès les premières secondes.
               </p>
             </div>
-            {loading ? (
-              <div className="h-40 animate-pulse border-y border-white/20 bg-white/10" />
-            ) : testimonials.length > 0 ? (
-              <figure className="border-y border-white/20 py-7">
-                <blockquote className="max-w-4xl text-xl font-black leading-tight tracking-[-0.02em] md:text-3xl">
-                  “{testimonials[0].content}”
-                </blockquote>
-                <figcaption className="mt-5 text-sm leading-6 text-white/58">
-                  <span className="font-black text-white">{testimonials[0].reviewer_name}</span>
-                  {testimonials[0].reviewer_role ? `, ${testimonials[0].reviewer_role}` : ''}
-                  {testimonials[0].template?.name ? ` · modèle ${testimonials[0].template.name}` : ''}
-                </figcaption>
-              </figure>
-            ) : (
-              <div className="grid gap-3 border-y border-white/20 py-7 sm:grid-cols-3">
-                {TESTIMONIAL_PLACEHOLDERS.map((item) => (
-                  <div
-                    key={item.label}
-                    className="group border border-white/16 p-4 transition-colors duration-200 hover:border-white/42 hover:bg-white/6"
-                  >
-                    <div className="mb-5 h-1.5 w-12 bg-white/24 transition-colors duration-200 group-hover:bg-[#60a5fa]" />
-                    <p className="text-sm font-black text-white">{item.label}</p>
-                    <p className="mt-2 text-xs font-black uppercase tracking-[0.14em] text-white/42">{item.status}</p>
-                  </div>
-                ))}
-              </div>
-            )}
+            <figure className="border-y border-white/20 py-7">
+              <blockquote className="max-w-4xl text-xl font-black leading-tight tracking-[-0.02em] md:text-3xl">
+                “{featuredTestimonial.content}”
+              </blockquote>
+              <figcaption className="mt-5 text-sm leading-6 text-white/58">
+                <span className="font-black text-white">{featuredTestimonial.reviewer_name}</span>
+                {featuredTestimonial.reviewer_role ? `, ${featuredTestimonial.reviewer_role}` : ''}
+                {featuredTestimonial.template?.name ? ` · modèle ${featuredTestimonial.template.name}` : ''}
+              </figcaption>
+            </figure>
           </div>
         </section>
       )}
-      {renderBlocksFor(testimonialsSection?.key)}
+      {featuredTestimonial && renderBlocksFor(testimonialsSection?.key)}
 
       {pricingSection && pricingContent && (
         <PublicShell id="pricing" className="pb-8 md:pb-12">
@@ -738,9 +717,10 @@ export default function Home() {
                 <div className="bg-black p-7 text-white md:p-9">
                   <p className="text-[0.68rem] font-black uppercase tracking-[0.18em] text-white/48">{pricingContent.package_eyebrow}</p>
                   <p className="mt-6 font-serif text-6xl font-medium leading-none tracking-[-0.04em] md:text-8xl">
-                    {pricing.standard.price.toLocaleString('fr-FR')}
+                    {launchOffer.price.toLocaleString('fr-FR')}
                   </p>
-                  <p className="mt-2 text-sm font-black text-white/58">{pricing.currency_label} · Paiement unique</p>
+                  <p className="mt-2 text-sm font-black text-white/58">{launchOffer.currency} · Offre de lancement</p>
+                  <p className="mt-2 text-sm text-white/75">Tarif normal : {launchOffer.regularPrice.toLocaleString('fr-FR')} {launchOffer.currency}</p>
                   <p className="mt-7 max-w-md text-lg font-black leading-7 tracking-[-0.02em]">
                     {pricingContent.package_description}
                   </p>

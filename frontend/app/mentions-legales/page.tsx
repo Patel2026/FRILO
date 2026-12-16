@@ -1,22 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { launchOfferLabel } from '@/lib/launchOffer';
 import { formatPublicPrice } from '@/lib/publicPricing';
 import { getPublicPricingServer } from '@/lib/publicPricing.server';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const pricing = await getPublicPricingServer();
-  const startingPriceLabel = formatPublicPrice(pricing.starting_price, pricing.currency_label);
-
   return {
     title: 'Mentions légales',
-    description: `Mentions légales de la plateforme FRILO et références publiques, avec une offre visible à partir de ${startingPriceLabel}.`,
+    description: `Mentions légales de la plateforme FRILO. ${launchOfferLabel}.`,
   };
 }
 
 export default async function MentionsLegalesPage() {
   const pricing = await getPublicPricingServer();
-  const startingPriceLabel = formatPublicPrice(pricing.starting_price, pricing.currency_label);
   const standardPriceLabel = formatPublicPrice(pricing.standard.price, pricing.currency_label);
   const premiumPriceLabel = formatPublicPrice(pricing.premium.price, pricing.currency_label);
 
@@ -94,7 +91,8 @@ export default async function MentionsLegalesPage() {
     {
       title: 'Références tarifaires publiques',
       content: [
-        `Au moment de publication de cette page, la tarification marketing visible sur FRILO présente une offre ${pricing.standard.name} à ${standardPriceLabel} et une offre ${pricing.premium.name} à ${premiumPriceLabel}.`,
+        `${launchOfferLabel} pour le site essentiel.`,
+        `Hors offre de lancement, les tarifs publics sont de ${standardPriceLabel} pour l’offre ${pricing.standard.name} et de ${premiumPriceLabel} pour l’offre ${pricing.premium.name}.`,
         "Les conditions exactes applicables à une commande restent celles affichées dans le tunnel d'achat et rappelées dans les CGU / CGV.",
       ],
     },
@@ -140,7 +138,7 @@ export default async function MentionsLegalesPage() {
                 <p><span className="font-black text-slate-950">Version :</span> V1 opérationnelle</p>
                 <p><span className="font-black text-slate-950">Mise à jour :</span> 26 mai 2026</p>
                 <p><span className="font-black text-slate-950">Droit :</span> République du Bénin</p>
-                <p><span className="font-black text-slate-950">Offre publique :</span> {startingPriceLabel}</p>
+                <p><span className="font-black text-slate-950">Offre publique :</span> {launchOfferLabel}</p>
                 <p><span className="font-black text-slate-950">APDP :</span> récépissé à compléter</p>
               </div>
             </div>

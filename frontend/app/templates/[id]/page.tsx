@@ -440,7 +440,8 @@ export default function TemplateDetailPage() {
                 </div>
                 <div className="py-4 pl-4">
                   <p className="text-xs font-black text-black/45">Livraison</p>
-                  <p className="mt-1 text-2xl font-black tracking-[-0.02em] text-black">48h</p>
+                  <p className="mt-1 text-2xl font-black tracking-[-0.02em] text-black">48 h ouvrées</p>
+                  <p className="mt-1 text-xs text-slate-600">Après paiement confirmé et réception des informations.</p>
                 </div>
               </div>
 

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
-const DEFAULT_SITE_URL = 'https://frilo.com';
+const DEFAULT_SITE_URL = 'https://frilo.pro';
 
 export const siteConfig = {
   name: 'FRILO',
   url: process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_APP_URL || DEFAULT_SITE_URL,
-  defaultTitle: 'FRILO — Site vitrine professionnel livré en 48h',
+  defaultTitle: 'FRILO — Site vitrine professionnel livré sous 48 h ouvrées',
   defaultDescription:
     'FRILO aide les entrepreneurs à partir d’un modèle, ajouter leurs informations et recevoir un site vitrine prêt à partager.',
 };

@@ -1,22 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { deliveryPromise, launchOfferLabel } from '@/lib/launchOffer';
 import { formatPublicPrice } from '@/lib/publicPricing';
 import { getPublicPricingServer } from '@/lib/publicPricing.server';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const pricing = await getPublicPricingServer();
-  const startingPriceLabel = formatPublicPrice(pricing.starting_price, pricing.currency_label);
-
   return {
     title: 'CGU / CGV',
-    description: `Consultez les conditions d'utilisation et de vente FRILO, incluant la tarification publique à partir de ${startingPriceLabel}.`,
+    description: `Conditions d’utilisation et de vente FRILO. ${launchOfferLabel}.`,
   };
 }
 
 export default async function CguPage() {
   const pricing = await getPublicPricingServer();
-  const startingPriceLabel = formatPublicPrice(pricing.starting_price, pricing.currency_label);
+  const startingPriceLabel = launchOfferLabel;
   const standardPriceLabel = formatPublicPrice(pricing.standard.price, pricing.currency_label);
   const premiumPriceLabel = formatPublicPrice(pricing.premium.price, pricing.currency_label);
 
@@ -47,7 +45,8 @@ export default async function CguPage() {
     {
       title: 'Prix et tarification',
       content: [
-        `Les prix sont exprimés en ${pricing.currency_label}. L’offre publique ${pricing.standard.name} est actuellement affichée à ${standardPriceLabel}, et l’offre ${pricing.premium.name} à ${premiumPriceLabel}.`,
+        `${launchOfferLabel} pour le site essentiel.`,
+        `Les prix sont exprimés en ${pricing.currency_label}. Le tarif normal de l’offre ${pricing.standard.name} est de ${standardPriceLabel}, et celui de l’offre ${pricing.premium.name} à ${premiumPriceLabel}.`,
         'Le prix applicable à une commande est celui affiché et confirmé dans le tunnel de commande au moment de sa validation.',
         "Le prix d'une commande est enregistré au moment de sa création et n’est pas modifié ensuite, sauf accord spécifique entre FRILO et le client.",
       ],
@@ -63,7 +62,7 @@ export default async function CguPage() {
     {
       title: 'Délais de livraison',
       content: [
-        'FRILO vise une livraison sous 48 heures ouvrées après confirmation du paiement et réception des informations nécessaires.',
+        deliveryPromise,
         'Ce délai suppose que le client fournisse des contenus exploitables: nom de l’entreprise, activité, textes, images, coordonnées, préférences et instructions utiles.',
         'Un retard dans la transmission des informations ou des validations peut prolonger le délai de livraison.',
       ],
@@ -166,7 +165,7 @@ export default async function CguPage() {
                 <p><span className="font-black text-slate-950">Version :</span> conditions publiques</p>
                 <p><span className="font-black text-slate-950">Mise à jour :</span> 26 mai 2026</p>
                 <p><span className="font-black text-slate-950">Droit :</span> République du Bénin</p>
-                <p><span className="font-black text-slate-950">Tarif de départ :</span> {startingPriceLabel}</p>
+                <p><span className="font-black text-slate-950">Tarification :</span> {startingPriceLabel}</p>
                 <p><span className="font-black text-slate-950">Paiement :</span> FedaPay</p>
               </div>
             </div>

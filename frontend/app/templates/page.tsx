@@ -560,7 +560,7 @@ export default function TemplatesPage() {
           <div>
             <h2 className="text-2xl font-black leading-tight text-black">Vous ne trouvez pas le modèle adapté ?</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-600">
-              Décrivez votre activité. FRILO vous proposera le modèle le plus proche avant la commande.
+              Boutique, atelier de couture, salon de coiffure ou autre activité : décrivez votre projet. FRILO vous propose le modèle le plus proche et l’adapte à vos services, vos photos et vos coordonnées.
             </p>
           </div>
           <Link

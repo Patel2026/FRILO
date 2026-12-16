@@ -12,7 +12,7 @@ class FaqItemSeeder extends Seeder
         $faqs = [
             [
                 'question' => 'Combien de temps faut-il pour recevoir mon site ?',
-                'answer' => 'Nous nous engageons à livrer votre site en 48h ouvrées après réception de tous vos éléments (textes, logos, images). Si vous n\'avez pas encore tous les éléments, nous pouvons commencer avec des contenus génériques.',
+                'answer' => 'Nous livrons votre site sous 48 h ouvrées après confirmation du paiement et réception de toutes les informations nécessaires.',
                 'sort_order' => 10,
             ],
             [
@@ -27,7 +27,7 @@ class FaqItemSeeder extends Seeder
             ],
             [
                 'question' => 'Que se passe-t-il si je ne suis pas satisfait ?',
-                'answer' => 'Nous fonctionnons avec une garantie satisfaction. Si le premier rendu ne vous convient pas, nous effectuons une passe de corrections incluse. Si cela ne vous convient toujours pas, nous vous remboursons intégralement.',
+                'answer' => 'Contactez FRILO si le rendu ne vous convient pas. Les corrections sont traitées selon le périmètre de votre commande. Pour toute annulation ou demande de remboursement, consultez la rubrique « Annulation et remboursement » de nos CGU / CGV.',
                 'sort_order' => 40,
             ],
             [
@@ -37,7 +37,7 @@ class FaqItemSeeder extends Seeder
             ],
             [
                 'question' => 'Comment puis-je vous transmettre mes contenus ?',
-                'answer' => 'Après votre commande, vous recevrez un formulaire détaillé pour nous transmettre tous vos éléments : textes, logo, couleurs, photos. Vous pouvez également nous envoyer tout par e-mail à contact@frilo.com.',
+                'answer' => 'Après votre commande, transmettez vos textes, votre logo et vos photos depuis votre espace client. Si vous avez besoin d’aide, écrivez-nous à appfrilo@gmail.com.',
                 'sort_order' => 60,
             ],
             [
